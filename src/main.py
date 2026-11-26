@@ -174,6 +174,9 @@ def main():
 
     print("\n" + "=" * 50)
 
+    print(type(normalized_prices[0]["close"]))
+    print(type(normalized_prices[0]["volume"]))
+
 
 if __name__ == "__main__":
     main()
