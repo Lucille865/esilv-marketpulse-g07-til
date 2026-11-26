@@ -1,4 +1,4 @@
-﻿# Bloomberg Field Mapping
+# Bloomberg Field Mapping
 
 ## Access mode
 
