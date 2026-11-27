@@ -1,5 +1,6 @@
-import csv
+﻿import csv
 import json
+import sys
 from pathlib import Path
 
 from analytics import (
@@ -8,12 +9,16 @@ from analytics import (
     calculate_period_return,
     calculate_relative_performance,
 )
-from providers.bloomberg_provider import fetch_bloomberg_prices
+from src.providers.bloomberg_provider import (
+    BLOOMBERG_IDENTIFIERS,
+    fetch_approved_sample_prices,
+)
 
 DATA_DIR = Path("data/sample")
 
 LOOKBACK_LABEL = "1 month"
 INTERVAL_LABEL = "Daily"
+ACCESS_MODE = "APPROVED_SAMPLE"
 
 
 # --- Data loading ---
