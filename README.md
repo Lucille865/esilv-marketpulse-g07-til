@@ -1,4 +1,4 @@
-# ESILV MarketPulse
+# ESILV MarketPulse — Team g07-til
 
 <p align="center">
   <img
@@ -19,10 +19,7 @@
 application developed as part of the ESILV A4 Python, Git
 and Linux module.
 
-> Acquire market data from several provider stages, normalize
-> it to one canonical contract, compare one instrument with
-> its benchmark, then expose the same application result
-> through the terminal and a Dash dashboard.
+> Acquire market data from several provider stages, normalize it to one canonical contract, compare one instrument with its benchmark, then expose the same application result through the terminal and a Dash dashboard.
 
 ---
 
