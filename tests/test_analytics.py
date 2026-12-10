@@ -1,6 +1,7 @@
 import pytest
 
 from analytics import (
+    calculate_average_return,
     calculate_base_100,
     calculate_period_return,
     calculate_relative_performance,
@@ -34,3 +35,12 @@ def test_relative_performance():
 def test_base_100():
     prices = [{"date": "2026-01-01", "ticker": "AAPL", "close": 50}]
     assert calculate_base_100(prices)[0]["value"] == 100
+
+
+# Test 6 etape 3:
+def test_average_return():
+    assert calculate_average_return([10, 20, 30]) == 20
+
+
+def test_empty_average_return():
+    assert calculate_average_return([]) == 0
