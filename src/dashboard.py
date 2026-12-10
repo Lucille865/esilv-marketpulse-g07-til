@@ -1,8 +1,7 @@
-from dash import Dash, dcc, html
 import plotly.graph_objects as go
+from dash import Dash, dcc, html
 
 from main import build_market_snapshot
-
 
 # --- Snapshot partagé (construit une seule fois) ---
 
@@ -28,14 +27,8 @@ benchmark_base_100 = snapshot["benchmark_base_100"]
 context = html.Div(
     [
         html.P(f"Provider: {provider}"),
-        html.P(
-            f"Instrument: "
-            f"{instrument['ticker']} - {instrument['name']}"
-        ),
-        html.P(
-            f"Benchmark: "
-            f"{benchmark['ticker']} - {benchmark['name']}"
-        ),
+        html.P(f"Instrument: {instrument['ticker']} - {instrument['name']}"),
+        html.P(f"Benchmark: {benchmark['ticker']} - {benchmark['name']}"),
         html.P(f"Lookback: {lookback}"),
         html.P(f"Interval: {interval}"),
     ]
