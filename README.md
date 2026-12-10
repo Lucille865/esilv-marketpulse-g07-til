@@ -19,10 +19,7 @@
 application developed as part of the ESILV A4 Python, Git
 and Linux module.
 
-> Acquire market data from several provider stages, normalize
-> it to one canonical contract, compare one instrument with
-> its benchmark, then expose the same application result
-> through the terminal and a Dash dashboard.
+> Acquire market data from provider stages, normalize it to one canonical contract, compare one instrument with its benchmark, then expose the same application snapshot through both the terminal and a Dash dashboard.
 
 ---
 
@@ -476,173 +473,34 @@ repository checkout.
 The standard execution sequence is:
 
 ```bash
-git clone https://github.com/Lucille865/esilv-marketpulse-g07-til.git
-cd esilv-marketpulse-g07-til
-python -m pip install -r requirements.txt
-python src/main.py
-python src/dashboard.py
+pytest tests/
 ```
 
-A successful reproducibility test requires:
+## Git workflow
 
-- Access to the team repository.
-- A compatible Python environment.
-- Successful dependency installation.
-- Availability of the provided sample data.
-- Successful terminal execution.
-- Successful dashboard execution.
+- `main`: stable, validated version
+- One feature branch per task: `feature/<short-description>`
+- Small, atomic commits with explicit messages (e.g. `feat: add yfinance provider`)
+- Merge through Pull Request, reviewed by at least one teammate
 
-The application does not depend on a personal workstation
-path or LIVE Bloomberg access.
+## Documentation
 
----
+| Document | Purpose |
+|---|---|
+| [Functional contract](docs/00_MARKETPULSE_FUNCTIONAL_CONTRACT.md) | What the application must deliver |
+| [TD sequence & learning path](docs/06_TD_SEQUENCE_AND_LEARNING_PATH.md) | Course progression (18h) |
+| [Bloomberg instructor reference](docs/10_BLOOMBERG_INSTRUCTOR_REFERENCE.md) | `APPROVED_SAMPLE` mode details |
 
-## 14. Git Collaboration Workflow
+## Team
 
-The team follows a collaborative Git and GitHub workflow:
+**Team g07-til** — ESILV A4, course MESIFI472326.
 
-```text
-Working branch
-      |
-      v
-Commit
-      |
-      v
-Push
-      |
-      v
-Pull Request
-      |
-      v
-Review
-      |
-      v
-Merge into main
-```
+| Member | GitHub |
+|---|---|
+| Lucille | [@Lucille865](https://github.com/Lucille865) |
+| Ines | |
+| Tom | |
 
-Team members develop and validate their contributions
-before integrating them into the shared main branch.
+## License
 
----
-
-## 15. Learning Path
-
-### Wave 1 - Foundations - 3h
-
-- TD01 - Bootstrap + Linux
-- TD02 - Python + CSV / JSON
-
-### Wave 2 - Git and Collaboration - 6h
-
-- TD03 - Git Local Workflow
-- TD04 - Branches + Merge
-- TD05 - Remote Branch + Pull Request
-- TD06 - Code Review
-
-### Wave 3 - Comparison and Yahoo Finance - 3h
-
-- TD07 - Data Normalization + Comparison
-- TD08 - Yahoo Finance
-
-### Wave 4 - Professional Integration - 6h
-
-- TD09 - Bloomberg Introduction
-- TD10 - Bloomberg Provider
-- TD11 - Dash Dashboard
-- TD12 - Integration + Release
-
----
-
-## 16. Documentation and Evidence
-
-The repository contains the practical session reports,
-reference materials and implementation documentation.
-
-```text
-Rendu-TP/
-labs/
-docs/
-```
-
-Individual practical session reports are available under:
-
-```text
-Rendu-TP/
-```
-
-The reports document the implementation steps, terminal
-outputs, dashboard screenshots and Git contributions.
-
-The Bloomberg mapping contract is available at:
-
-```text
-docs/BLOOMBERG_FIELD_MAPPING.md
-```
-
-Screenshots complement Git history and application execution.
-They do not replace functional validation.
-
----
-
-## 17. Security
-
-Sensitive information must never be committed to GitHub.
-
-Examples include:
-
-- Passwords.
-- API keys.
-- Access tokens.
-- SSH private keys.
-- Bloomberg credentials.
-- Cloud credentials.
-- Billing information.
-- Session secrets.
-
-Temporary Python files, local environment files and
-development artifacts are excluded through .gitignore.
-
-Provider evidence must never be fabricated.
-
----
-
-## 18. Project Scope
-
-The CORE application focuses on:
-
-- Python programming.
-- Financial data acquisition.
-- Canonical normalization.
-- Shared financial analytics.
-- Git collaboration.
-- Dash visualization.
-- Reproducibility.
-
-The project does not require:
-
-- Docker.
-- Kubernetes.
-- GitHub Actions.
-- Advanced CI/CD.
-- Complex deployment infrastructure.
-- Advanced quantitative finance.
-
----
-
-## Academic Information
-
-**Course:** MESIFI472326 - Python, Git, Linux
-
-**School:** ESILV - A4
-
-**Project:** MarketPulse - Multi-Source Financial Market Data Dashboard
-
-**Repository:** Lucille865/esilv-marketpulse-g07-til
-
-**Practical sessions:** TD01 - TD12
-
-**Final provider:** Bloomberg stage - APPROVED_SAMPLE
-
----
-
-ESILV MarketPulse - Financial Data Analysis and Visualization
+Academic project — ESILV, De Vinci Higher Education.

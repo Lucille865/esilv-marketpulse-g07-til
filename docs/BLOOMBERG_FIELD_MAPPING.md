@@ -1,4 +1,4 @@
-﻿# Bloomberg Field Mapping
+# Bloomberg Field Mapping
 
 ## Access mode
 
@@ -16,6 +16,7 @@ Not yet located in the repository.
 Live connectivity:
 not demonstrated
 
+<<<<<<< HEAD
 ## Instrument input inspection
 
 - Provider identifier: AAPL US Equity
@@ -55,6 +56,8 @@ These fields are teaching wrapper keys, not Bloomberg LIVE field mnemonics.
 The Bloomberg provider identifier is SPX Index,
 but the MarketPulse canonical ticker remains SP500.
 
+=======
+>>>>>>> 662a2fc (docs: map Bloomberg stage to MarketPulse)
 ## Market instruments
 
 | Role | Canonical ticker | Bloomberg identifier |
@@ -66,6 +69,7 @@ but the MarketPulse canonical ticker remains SP500.
 
 | MarketPulse field | Source field or mapping | Status / notes |
 |---|---|---|
+<<<<<<< HEAD
 | date | observation_date | Teaching wrapper key - target format YYYY-MM-DD |
 | ticker | Application mapping | AAPL or SP500 |
 | open | open_value | Teaching wrapper key - float |
@@ -140,3 +144,23 @@ The normalization implementation will be completed in TD10.
 
 Expected canonical reference:
 data/sample/bloomberg_reference_expected.json
+=======
+| date | `<clé_date_du_json>` | Mapped to canonical `YYYY-MM-DD` string |
+| ticker | application mapping | AAPL or SP500 |
+| open | `<clé_open_du_json>` | Converted to `float` (verify if present for `SPX Index`) |
+| high | `<clé_high_du_json>` | Converted to `float` (verify if present for `SPX Index`) |
+| low | `<clé_low_du_json>` | Converted to `float` (verify if present for `SPX Index`) |
+| close | `<clé_close_du_json>` | Converted to `float` |
+| volume | `<clé_volume_du_json>` | Converted to `int` (note if missing/null for `SPX Index`) |
+
+
+## TD10 handoff
+
+- Access mode:
+- Instrument identifier:
+- Benchmark identifier:
+- Date representation:
+- Input structure:
+- Missing fields:
+- Special normalization notes:
+>>>>>>> 662a2fc (docs: map Bloomberg stage to MarketPulse)

@@ -1,19 +1,28 @@
-import csv
+﻿import csv
 import json
+import sys
 from pathlib import Path
 
-from analytics import (
+ROOT_DIR = Path(__file__).resolve().parent.parent
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
+
+from src.analytics import (  # noqa: E402
     align_series,
     calculate_base_100,
     calculate_period_return,
     calculate_relative_performance,
 )
-from providers.bloomberg_provider import fetch_bloomberg_prices
+from src.providers.bloomberg_provider import (  # noqa: E402
+    BLOOMBERG_IDENTIFIERS,
+    fetch_approved_sample_prices,
+)
 
 DATA_DIR = Path("data/sample")
 
 LOOKBACK_LABEL = "1 month"
 INTERVAL_LABEL = "Daily"
+ACCESS_MODE = "APPROVED_SAMPLE"
 
 
 # --- Data loading ---
@@ -86,10 +95,10 @@ def display_configuration():
 
 def build_market_snapshot():
     # Business configuration
-    provider = "Bloomberg stage"
+    provider = "Bloomberg stage - APPROVED_SAMPLE"
     access_mode = "APPROVED_SAMPLE"
-    lookback = "1mo"
-    interval = "1d"
+    lookback = LOOKBACK_LABEL
+    interval = INTERVAL_LABEL
 
     # Load instrument and benchmark metadata
     instruments = load_instruments()
@@ -98,9 +107,9 @@ def build_market_snapshot():
     benchmark = instruments["benchmark"]
 
     # Fetch canonical rows
-    instrument_prices = fetch_bloomberg_prices(instrument["ticker"])
+    instrument_prices = fetch_approved_sample_prices(BLOOMBERG_IDENTIFIERS[instrument["ticker"]])
 
-    benchmark_prices = fetch_bloomberg_prices(benchmark["ticker"])
+    benchmark_prices = fetch_approved_sample_prices(BLOOMBERG_IDENTIFIERS[benchmark["ticker"]])
 
     # Reuse existing alignment
     aligned_instrument, aligned_benchmark = align_series(instrument_prices, benchmark_prices)
@@ -130,11 +139,53 @@ def build_market_snapshot():
         "instrument_base_100": instrument_base_100,
         "benchmark_base_100": benchmark_base_100,
     }
-
     return snapshot
 
 
-# --- Main ---
+def print_market_snapshot(snapshot: dict) -> None:
+    """Render the shared MarketPulse snapshot to the terminal."""
+    instrument = snapshot["instrument"]
+    benchmark = snapshot["benchmark"]
+    inst_base = snapshot["instrument_base_100"]
+    bench_base = snapshot["benchmark_base_100"]
+
+    print("=== MarketPulse ===")
+    print()
+    print("Provider")
+    print(
+        "Bloomberg stage"
+        if snapshot.get("access_mode") == "APPROVED_SAMPLE"
+        else snapshot["provider"]
+    )
+    print()
+    print("Access mode")
+    print(snapshot.get("access_mode", "APPROVED_SAMPLE"))
+    print()
+    print("Market configuration")
+    print(f"Instrument : {instrument['ticker']} - {instrument['name']}")
+    print(f"Benchmark  : {benchmark['name']}")
+    print(f"Period     : {snapshot['lookback']}")
+    print(f"Interval   : {snapshot['interval']}")
+    print()
+    print("Aligned window")
+    print(f"Start date   : {inst_base[0]['date']}")
+    print(f"End date     : {inst_base[-1]['date']}")
+    print(f"Observations : {len(inst_base)}")
+    print()
+    print("Performance")
+    print(f"{instrument['ticker']} return      : {snapshot['instrument_return']:+.2f}%")
+    print(f"{benchmark['ticker']} return    : {snapshot['benchmark_return']:+.2f}%")
+    print(f"Relative perf    : {snapshot['relative_performance']:+.2f} pp")
+    print()
+    print("Base 100")
+    print(
+        f"{instrument['ticker']} ({inst_base[0]['date']} -> {inst_base[-1]['date']}): "
+        f"{inst_base[0]['value']:.2f} -> {inst_base[-1]['value']:.2f}"
+    )
+    print(
+        f"{benchmark['ticker']} ({bench_base[0]['date']} -> {bench_base[-1]['date']}): "
+        f"{bench_base[0]['value']:.2f} -> {bench_base[-1]['value']:.2f}"
+    )
 
 
 def main():
