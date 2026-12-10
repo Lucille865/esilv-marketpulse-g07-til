@@ -1,8 +1,7 @@
-﻿from dash import Dash, dcc, html
 import plotly.graph_objects as go
+from dash import Dash, dcc, html
 
 from main import build_market_snapshot
-
 
 # --- Create Dash application ---
 
@@ -32,47 +31,44 @@ benchmark_base_100 = snapshot["benchmark_base_100"]
 
 # --- Market context ---
 
-context = html.Div([
-    html.H2("Market Context"),
-
-    html.P(f"Provider: {provider}"),
-    html.P(f"Access mode: {access_mode}"),
-
-    html.P(
-        f"Instrument: {instrument['ticker']} - "
-        f"{instrument['name']}"
-    ),
-
-    html.P(
-        f"Benchmark: {benchmark['ticker']} - "
-        f"{benchmark['name']}"
-    ),
-
-    html.P(f"Lookback: {lookback}"),
-    html.P(f"Interval: {interval}"),
-])
+context = html.Div(
+    [
+        html.H2("Market Context"),
+        html.P(f"Provider: {provider}"),
+        html.P(f"Access mode: {access_mode}"),
+        html.P(f"Instrument: {instrument['ticker']} - {instrument['name']}"),
+        html.P(f"Benchmark: {benchmark['ticker']} - {benchmark['name']}"),
+        html.P(f"Lookback: {lookback}"),
+        html.P(f"Interval: {interval}"),
+    ]
+)
 
 
 # --- Performance indicators ---
 
-performance = html.Div([
-    html.H2("Market Performance"),
-
-    html.Div([
-        html.H3("Instrument Return"),
-        html.P(f"{instrument_return:+.2f}%"),
-    ]),
-
-    html.Div([
-        html.H3("Benchmark Return"),
-        html.P(f"{benchmark_return:+.2f}%"),
-    ]),
-
-    html.Div([
-        html.H3("Relative Performance"),
-        html.P(f"{relative_performance:+.2f} pts"),
-    ]),
-])
+performance = html.Div(
+    [
+        html.H2("Market Performance"),
+        html.Div(
+            [
+                html.H3("Instrument Return"),
+                html.P(f"{instrument_return:+.2f}%"),
+            ]
+        ),
+        html.Div(
+            [
+                html.H3("Benchmark Return"),
+                html.P(f"{benchmark_return:+.2f}%"),
+            ]
+        ),
+        html.Div(
+            [
+                html.H3("Relative Performance"),
+                html.P(f"{relative_performance:+.2f} pts"),
+            ]
+        ),
+    ]
+)
 
 
 # --- Base-100 comparison chart ---
@@ -111,40 +107,24 @@ figure.update_layout(
 app.layout = html.Div(
     [
         html.H1("MarketPulse"),
-
-        html.P(
-            "Instrument vs Benchmark market comparison"
-        ),
-
+        html.P("Instrument vs Benchmark market comparison"),
         html.Hr(),
-
         context,
-
         html.Hr(),
-
         performance,
-
         html.Hr(),
-
-        dcc.Graph(
-            id="base-100-chart",
-            figure=figure
-        ),
+        dcc.Graph(id="base-100-chart", figure=figure),
     ],
     style={
         "fontFamily": "Arial",
         "maxWidth": "1200px",
         "margin": "auto",
         "padding": "30px",
-    }
+    },
 )
 
 
 # --- Start server ---
 
 if __name__ == "__main__":
-    app.run(
-        host="127.0.0.1",
-        port=8050,
-        debug=False
-    )
+    app.run(host="127.0.0.1", port=8050, debug=False)
