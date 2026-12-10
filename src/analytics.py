@@ -43,3 +43,16 @@ def calculate_base_100(prices):
         )
 
     return result
+
+
+# TD13
+def calculate_max_drawdown(prices):
+    peak = prices[0]["close"]
+    max_drawdown = 0.0
+
+    for row in prices:
+        peak = max(peak, row["close"])
+        drawdown = (row["close"] / peak - 1) * 100
+        max_drawdown = min(max_drawdown, drawdown)
+
+    return max_drawdown
