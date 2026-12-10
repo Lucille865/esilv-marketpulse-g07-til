@@ -9,7 +9,7 @@ from analytics import (
     calculate_period_return,
     calculate_relative_performance,
 )
-from src.providers.bloomberg_provider import ( # noqa: E402
+from src.providers.bloomberg_provider import (  # noqa: E402
     BLOOMBERG_IDENTIFIERS,
     fetch_approved_sample_prices,
 )
