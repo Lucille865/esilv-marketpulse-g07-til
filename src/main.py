@@ -1,4 +1,4 @@
-﻿import csv
+import csv
 import json
 import sys
 from pathlib import Path
@@ -7,13 +7,13 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
-from src.analytics import (
+from src.analytics import (  # noqa: E402
     align_series,
     calculate_base_100,
     calculate_period_return,
     calculate_relative_performance,
 )
-from src.providers.bloomberg_provider import (
+from src.providers.bloomberg_provider import (  # noqa: E402
     BLOOMBERG_IDENTIFIERS,
     fetch_approved_sample_prices,
 )
@@ -45,14 +45,10 @@ def build_market_snapshot(access_mode: str = ACCESS_MODE) -> dict:
         instrument_prices = fetch_approved_sample_prices(
             BLOOMBERG_IDENTIFIERS[instrument["ticker"]]
         )
-        benchmark_prices = fetch_approved_sample_prices(
-            BLOOMBERG_IDENTIFIERS[benchmark["ticker"]]
-        )
+        benchmark_prices = fetch_approved_sample_prices(BLOOMBERG_IDENTIFIERS[benchmark["ticker"]])
         provider_label = "Bloomberg stage - APPROVED_SAMPLE"
     else:
-        raise NotImplementedError(
-            f"Unsupported Bloomberg access mode: {access_mode}"
-        )
+        raise NotImplementedError(f"Unsupported Bloomberg access mode: {access_mode}")
 
     aligned_instrument, aligned_benchmark = align_series(
         instrument_prices,
@@ -100,7 +96,11 @@ def print_market_snapshot(snapshot: dict) -> None:
     print("=== MarketPulse ===")
     print()
     print("Provider")
-    print("Bloomberg stage" if snapshot.get("access_mode") == "APPROVED_SAMPLE" else snapshot["provider"])
+    print(
+        "Bloomberg stage"
+        if snapshot.get("access_mode") == "APPROVED_SAMPLE"
+        else snapshot["provider"]
+    )
     print()
     print("Access mode")
     print(snapshot.get("access_mode", "APPROVED_SAMPLE"))
@@ -122,8 +122,14 @@ def print_market_snapshot(snapshot: dict) -> None:
     print(f"Relative perf    : {snapshot['relative_performance']:+.2f} pp")
     print()
     print("Base 100")
-    print(f"{instrument['ticker']} ({inst_base[0]['date']} -> {inst_base[-1]['date']}): {inst_base[0]['value']:.2f} -> {inst_base[-1]['value']:.2f}")
-    print(f"{benchmark['ticker']} ({bench_base[0]['date']} -> {bench_base[-1]['date']}): {bench_base[0]['value']:.2f} -> {bench_base[-1]['value']:.2f}")
+    print(
+        f"{instrument['ticker']} ({inst_base[0]['date']} -> {inst_base[-1]['date']}): "
+        f"{inst_base[0]['value']:.2f} -> {inst_base[-1]['value']:.2f}"
+    )
+    print(
+        f"{benchmark['ticker']} ({bench_base[0]['date']} -> {bench_base[-1]['date']}): "
+        f"{bench_base[0]['value']:.2f} -> {bench_base[-1]['value']:.2f}"
+    )
 
 
 def main():
