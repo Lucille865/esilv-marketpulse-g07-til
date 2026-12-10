@@ -9,7 +9,7 @@ from analytics import (
     calculate_period_return,
     calculate_relative_performance,
 )
-from src.providers.bloomberg_provider import (
+from src.providers.bloomberg_provider import ( # noqa: E402
     BLOOMBERG_IDENTIFIERS,
     fetch_approved_sample_prices,
 )
@@ -136,10 +136,51 @@ def build_market_snapshot():
         "benchmark_base_100": benchmark_base_100,
     }
 
-    return snapshot
 
+def print_market_snapshot(snapshot: dict) -> None:
+    """Render the shared MarketPulse snapshot to the terminal."""
+    instrument = snapshot["instrument"]
+    benchmark = snapshot["benchmark"]
+    inst_base = snapshot["instrument_base_100"]
+    bench_base = snapshot["benchmark_base_100"]
 
-# --- Main ---
+    print("=== MarketPulse ===")
+    print()
+    print("Provider")
+    print(
+        "Bloomberg stage"
+        if snapshot.get("access_mode") == "APPROVED_SAMPLE"
+        else snapshot["provider"]
+    )
+    print()
+    print("Access mode")
+    print(snapshot.get("access_mode", "APPROVED_SAMPLE"))
+    print()
+    print("Market configuration")
+    print(f"Instrument : {instrument['ticker']} - {instrument['name']}")
+    print(f"Benchmark  : {benchmark['name']}")
+    print(f"Period     : {snapshot['lookback']}")
+    print(f"Interval   : {snapshot['interval']}")
+    print()
+    print("Aligned window")
+    print(f"Start date   : {inst_base[0]['date']}")
+    print(f"End date     : {inst_base[-1]['date']}")
+    print(f"Observations : {len(inst_base)}")
+    print()
+    print("Performance")
+    print(f"{instrument['ticker']} return      : {snapshot['instrument_return']:+.2f}%")
+    print(f"{benchmark['ticker']} return    : {snapshot['benchmark_return']:+.2f}%")
+    print(f"Relative perf    : {snapshot['relative_performance']:+.2f} pp")
+    print()
+    print("Base 100")
+    print(
+        f"{instrument['ticker']} ({inst_base[0]['date']} -> {inst_base[-1]['date']}): "
+        f"{inst_base[0]['value']:.2f} -> {inst_base[-1]['value']:.2f}"
+    )
+    print(
+        f"{benchmark['ticker']} ({bench_base[0]['date']} -> {bench_base[-1]['date']}): "
+        f"{bench_base[0]['value']:.2f} -> {bench_base[-1]['value']:.2f}"
+    )
 
 
 def main():
