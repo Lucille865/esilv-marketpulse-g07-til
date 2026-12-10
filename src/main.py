@@ -1,8 +1,6 @@
-﻿import csv
+import csv
 import json
 from pathlib import Path
-
-from providers.bloomberg_provider import fetch_bloomberg_prices
 
 from analytics import (
     align_series,
@@ -10,11 +8,7 @@ from analytics import (
     calculate_period_return,
     calculate_relative_performance,
 )
-
-from providers.yahoo_provider import (
-    fetch_yahoo_prices,
-    YAHOO_SYMBOLS,
-)
+from providers.bloomberg_provider import fetch_bloomberg_prices
 
 DATA_DIR = Path("data/sample")
 
@@ -23,6 +17,7 @@ INTERVAL_LABEL = "Daily"
 
 
 # --- Data loading ---
+
 
 def load_instruments():
     with open(DATA_DIR / "instruments.json", encoding="utf-8") as f:
@@ -68,6 +63,7 @@ def get_last_date(prices):
 
 # --- Display ---
 
+
 def display_market_summary(asset, prices, show_currency=True):
     currency = f" {asset['currency']}" if show_currency else ""
 
@@ -87,6 +83,7 @@ def display_configuration():
 
 # --- Shared application snapshot ---
 
+
 def build_market_snapshot():
     # Business configuration
     provider = "Bloomberg stage"
@@ -101,41 +98,23 @@ def build_market_snapshot():
     benchmark = instruments["benchmark"]
 
     # Fetch canonical rows
-    instrument_prices = fetch_bloomberg_prices(
-        instrument["ticker"]
-    )
+    instrument_prices = fetch_bloomberg_prices(instrument["ticker"])
 
-    benchmark_prices = fetch_bloomberg_prices(
-        benchmark["ticker"]
-    )
+    benchmark_prices = fetch_bloomberg_prices(benchmark["ticker"])
 
     # Reuse existing alignment
-    aligned_instrument, aligned_benchmark = align_series(
-        instrument_prices,
-        benchmark_prices
-    )
+    aligned_instrument, aligned_benchmark = align_series(instrument_prices, benchmark_prices)
 
     # Reuse existing analytics
-    instrument_return = calculate_period_return(
-        aligned_instrument
-    )
+    instrument_return = calculate_period_return(aligned_instrument)
 
-    benchmark_return = calculate_period_return(
-        aligned_benchmark
-    )
+    benchmark_return = calculate_period_return(aligned_benchmark)
 
-    relative_performance = calculate_relative_performance(
-        instrument_return,
-        benchmark_return
-    )
+    relative_performance = calculate_relative_performance(instrument_return, benchmark_return)
 
-    instrument_base_100 = calculate_base_100(
-        aligned_instrument
-    )
+    instrument_base_100 = calculate_base_100(aligned_instrument)
 
-    benchmark_base_100 = calculate_base_100(
-        aligned_benchmark
-    )
+    benchmark_base_100 = calculate_base_100(aligned_benchmark)
 
     # Shared application result
     snapshot = {
@@ -157,6 +136,7 @@ def build_market_snapshot():
 
 # --- Main ---
 
+
 def main():
     snapshot = build_market_snapshot()
 
@@ -172,15 +152,9 @@ def main():
 
     print("\n--- Market context ---")
 
-    print(
-        f"Instrument : {snapshot['instrument']['ticker']} - "
-        f"{snapshot['instrument']['name']}"
-    )
+    print(f"Instrument : {snapshot['instrument']['ticker']} - {snapshot['instrument']['name']}")
 
-    print(
-        f"Benchmark  : {snapshot['benchmark']['ticker']} - "
-        f"{snapshot['benchmark']['name']}"
-    )
+    print(f"Benchmark  : {snapshot['benchmark']['ticker']} - {snapshot['benchmark']['name']}")
 
     print(f"Period     : {LOOKBACK_LABEL}")
     print(f"Interval   : {INTERVAL_LABEL}")
@@ -194,15 +168,9 @@ def main():
 
     print("\n--- Base 100 ---")
 
-    print(
-        "AAPL final value:",
-        snapshot["instrument_base_100"][-1]
-    )
+    print("AAPL final value:", snapshot["instrument_base_100"][-1])
 
-    print(
-        "SP500 final value:",
-        snapshot["benchmark_base_100"][-1]
-    )
+    print("SP500 final value:", snapshot["benchmark_base_100"][-1])
 
     print("\n" + "=" * 50)
 

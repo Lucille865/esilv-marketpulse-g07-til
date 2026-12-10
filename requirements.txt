@@ -4,3 +4,7 @@
 yfinance
 dash
 plotly
+
+# TD13 - Continuous Integration
+pytest
+ruff
