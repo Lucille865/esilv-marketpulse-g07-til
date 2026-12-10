@@ -40,3 +40,7 @@ def test_base_100():
 # Test 6 etape 3:
 def test_average_return():
     assert calculate_average_return([10, 20, 30]) == 20
+
+
+def test_empty_average_return():
+    assert calculate_average_return([]) == 0
