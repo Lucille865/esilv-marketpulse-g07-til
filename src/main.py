@@ -7,13 +7,13 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
-from src.analytics import ( # noqa: E402
+from src.analytics import (  # noqa: E402
     align_series,
     calculate_base_100,
     calculate_period_return,
     calculate_relative_performance,
 )
-from src.providers.bloomberg_provider import ( # noqa: E402
+from src.providers.bloomberg_provider import (  # noqa: E402
     BLOOMBERG_IDENTIFIERS,
     fetch_approved_sample_prices,
 )
