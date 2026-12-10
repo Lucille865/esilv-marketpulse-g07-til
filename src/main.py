@@ -95,10 +95,10 @@ def display_configuration():
 
 def build_market_snapshot():
     # Business configuration
-    provider = "Bloomberg stage"
+    provider = "Bloomberg stage - APPROVED_SAMPLE"
     access_mode = "APPROVED_SAMPLE"
-    lookback = "1mo"
-    interval = "1d"
+    lookback = LOOKBACK_LABEL
+    interval = INTERVAL_LABEL
 
     # Load instrument and benchmark metadata
     instruments = load_instruments()
@@ -107,9 +107,9 @@ def build_market_snapshot():
     benchmark = instruments["benchmark"]
 
     # Fetch canonical rows
-    instrument_prices = fetch_bloomberg_prices(instrument["ticker"])
+    instrument_prices = fetch_approved_sample_prices(BLOOMBERG_IDENTIFIERS[instrument["ticker"]])
 
-    benchmark_prices = fetch_bloomberg_prices(benchmark["ticker"])
+    benchmark_prices = fetch_approved_sample_prices(BLOOMBERG_IDENTIFIERS[benchmark["ticker"]])
 
     # Reuse existing alignment
     aligned_instrument, aligned_benchmark = align_series(instrument_prices, benchmark_prices)
@@ -139,6 +139,7 @@ def build_market_snapshot():
         "instrument_base_100": instrument_base_100,
         "benchmark_base_100": benchmark_base_100,
     }
+    return snapshot
 
 
 def print_market_snapshot(snapshot: dict) -> None:
@@ -223,9 +224,6 @@ def main():
     print("SP500 final value:", snapshot["benchmark_base_100"][-1])
 
     print("\n" + "=" * 50)
-
-    print(type(normalized_prices[0]["close"]))
-    print(type(normalized_prices[0]["volume"]))
 
 
 if __name__ == "__main__":
