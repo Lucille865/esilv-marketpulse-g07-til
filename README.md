@@ -646,3 +646,8 @@ The project does not require:
 ---
 
 ESILV MarketPulse - Financial Data Analysis and Visualization
+
+## Average Return
+
+MarketPulse can calculate the average of a list of returns.
+An empty list returns 0.
