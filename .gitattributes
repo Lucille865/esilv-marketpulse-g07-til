@@ -1,0 +1,2 @@
+# TD13 : le script bash doit garder des fins de ligne Linux
+*.sh text eol=lf
