@@ -4,6 +4,7 @@ import pytest
 from analytics import (
     align_series,
     calculate_base_100,
+    calculate_max_drawdown,
     calculate_period_return,
     calculate_relative_performance,
 )
@@ -43,3 +44,14 @@ def test_align_series_aucune_date_commune():
     instrument = [row("2026-01-01", 1)]
     benchmark = [row("2026-02-01", 2, "SP500")]
     assert align_series(instrument, benchmark) == ([], [])
+
+
+# TD13
+def test_calculate_max_drawdown_valeur_connue():
+    prices = [
+        row("2026-01-01", 100),
+        row("2026-01-02", 120),
+        row("2026-01-03", 90),
+        row("2026-01-04", 110),
+    ]
+    assert calculate_max_drawdown(prices) == pytest.approx(-25.0)
