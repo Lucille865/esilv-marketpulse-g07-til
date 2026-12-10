@@ -10,11 +10,11 @@ from analytics import (
     calculate_relative_performance,
 )
 
-# TD08
-from providers.yahoo_provider import YAHOO_SYMBOLS, fetch_yahoo_prices
-
 # TD10
 from providers.bloomberg_provider import ACCESS_MODE, fetch_bloomberg_prices
+
+# TD08
+from providers.yahoo_provider import YAHOO_SYMBOLS, fetch_yahoo_prices
 
 DATA_DIR = Path("data/sample")
 
@@ -23,6 +23,7 @@ INTERVAL_LABEL = "Daily"
 
 
 # --- Chargement des données ---
+
 
 def load_instruments():
     with open(DATA_DIR / "instruments.json", encoding="utf-8") as file:
@@ -49,8 +50,10 @@ def normalize_price_row(row):
 
 # --- Traitement & Extraction ---
 
+
 def filter_prices(prices, ticker):
     return [row for row in prices if row["ticker"] == ticker]
+
 
 def get_first_close(prices):
     return float(prices[0]["close"])
@@ -59,12 +62,14 @@ def get_first_close(prices):
 def get_last_close(prices):
     return float(prices[-1]["close"])
 
+
 def get_first_date(prices):
     return prices[0]["date"]
 
 
 def get_last_date(prices):
     return prices[-1]["date"]
+
 
 def display_market_summary(asset, prices, show_currency=True):
     currency = f" {asset['currency']}" if show_currency else ""
@@ -75,21 +80,22 @@ def display_market_summary(asset, prices, show_currency=True):
     print(f"Last date    : {get_last_date(prices)}")
     print(f"First close  : {get_first_close(prices):.2f}{currency}")
     print(f"Last close   : {get_last_close(prices):.2f}{currency}")
-    
+
+
 def display_configuration():
     print("Market configuration")
     print(f"Period   : {LOOKBACK_LABEL}")
     print(f"Interval : {INTERVAL_LABEL}")
 
 
-# TD10 
+# TD10
 def build_market_snapshot(provider="bloomberg"):
     instruments = load_instruments()
 
-    #Lucille's merge
+    # Lucille's merge
     instrument = instruments["instrument"]
 
-    #Tom's merge 
+    # Tom's merge
     benchmark = instruments["benchmark"]
 
     if provider == "yahoo":
@@ -151,11 +157,11 @@ def build_market_snapshot(provider="bloomberg"):
     }
 
 
-#main
+# main
 def main():
     snapshot = build_market_snapshot()  # TD10
 
-    # TD10 
+    # TD10
     instrument = snapshot["instrument"]
     benchmark = snapshot["benchmark"]
     instrument_prices = snapshot["instrument_prices"]
@@ -205,14 +211,23 @@ def main():
     print(f"{benchmark['ticker']}: {len(benchmark_prices)}")
     display_market_summary(benchmark, benchmark_prices, show_currency=False)
 
-    # TD07 
+    # TD07
     print()
     print("Relative performance")
-    print(f"{instrument['ticker']} vs {benchmark['ticker']} : {relative_performance:+.2f} percentage points")
+    print(
+        f"{instrument['ticker']} vs {benchmark['ticker']} : "
+        f"{relative_performance:+.2f} percentage points"
+    )  # TD13
     print()
     print("Base 100")
-    print(f"{instrument['ticker']} : {instrument_base_100[0]['value']:.2f} -> {instrument_base_100[-1]['value']:.2f}")
-    print(f"{benchmark['ticker']} : {benchmark_base_100[0]['value']:.2f} -> {benchmark_base_100[-1]['value']:.2f}")
+    print(
+        f"{instrument['ticker']} : {instrument_base_100[0]['value']:.2f} "
+        f"-> {instrument_base_100[-1]['value']:.2f}"
+    )  # TD13
+    print(
+        f"{benchmark['ticker']} : {benchmark_base_100[0]['value']:.2f} "
+        f"-> {benchmark_base_100[-1]['value']:.2f}"
+    )  # TD13
 
 
 if __name__ == "__main__":
