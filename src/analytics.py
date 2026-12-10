@@ -46,4 +46,6 @@ def calculate_base_100(prices):
 
 
 def calculate_average_return(returns):
+    if not returns:
+        return 0
     return sum(returns) / len(returns)
